@@ -1,0 +1,29 @@
+# hasil build .NET
+bin/
+obj/
+TestResults/
+
+# database SQLite lokal, dibuat ulang dari migration
+*.db
+*.db-shm
+*.db-wal
+
+# frontend
+node_modules/
+dist/
+.angular/
+coverage/
+test-results/
+playwright-report/
+
+# editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# secret jangan pernah masuk git (Jwt:Key dan password admin ada di user-secrets)
+.env
+*.env
+appsettings.*.local.json
