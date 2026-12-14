@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="InvenToko.Api.Tests/InvenToko.Api.Tests.csproj" />
   <Project Path="InvenToko.Api/InvenToko.Api.csproj" />
 </Solution>
