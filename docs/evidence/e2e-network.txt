@@ -1,0 +1,66 @@
+# Request ke API selama test E2E (2026-12-14T12:17:11.494Z)
+# method  status  url
+
+## 1. Aplikasi dibuka: UI tampil tanpa error
+GET     200     http://localhost:5116/api/products
+GET     200     http://localhost:5116/api/categories
+
+## 2. Login: password salah ditolak, password benar dapat token
+POST    401     http://localhost:5116/api/auth/login
+POST    200     http://localhost:5116/api/auth/login
+GET     200     http://localhost:5116/api/categories
+GET     200     http://localhost:5116/api/products
+
+## 3. Read: frontend mengambil data dari API
+GET     200     http://localhost:5116/api/products
+GET     200     http://localhost:5116/api/categories
+
+## 4. Create: tambah produk lewat form, tersimpan di database
+POST    200     http://localhost:5116/api/auth/login
+GET     200     http://localhost:5116/api/categories
+GET     200     http://localhost:5116/api/products
+GET     200     http://localhost:5116/api/categories
+POST    201     http://localhost:5116/api/products
+GET     200     http://localhost:5116/api/categories
+GET     200     http://localhost:5116/api/products
+
+## 5. Update: ubah produk, perubahan tersimpan
+POST    200     http://localhost:5116/api/auth/login
+GET     200     http://localhost:5116/api/categories
+GET     200     http://localhost:5116/api/products
+GET     200     http://localhost:5116/api/categories
+GET     200     http://localhost:5116/api/products
+GET     200     http://localhost:5116/api/categories
+GET     200     http://localhost:5116/api/products/6
+PUT     204     http://localhost:5116/api/products/6
+GET     200     http://localhost:5116/api/categories
+GET     200     http://localhost:5116/api/products
+
+## 6. Delete: hapus produk, hilang dari UI dan server
+POST    200     http://localhost:5116/api/auth/login
+GET     200     http://localhost:5116/api/categories
+GET     200     http://localhost:5116/api/products
+GET     200     http://localhost:5116/api/categories
+GET     200     http://localhost:5116/api/products
+DELETE  204     http://localhost:5116/api/products/6
+
+## 7. Invalid request: ditolak di frontend dan di backend
+POST    200     http://localhost:5116/api/auth/login
+GET     200     http://localhost:5116/api/categories
+GET     200     http://localhost:5116/api/products
+GET     200     http://localhost:5116/api/categories
+POST    400     http://localhost:5116/api/products
+
+## 8. Protected feature: tanpa login / tanpa role ditolak
+POST    200     http://localhost:5116/api/auth/login
+GET     200     http://localhost:5116/api/categories
+GET     200     http://localhost:5116/api/products
+GET     200     http://localhost:5116/api/categories
+GET     200     http://localhost:5116/api/products
+DELETE  403     http://localhost:5116/api/products/1   (dipanggil langsung pakai token role User)
+POST    200     http://localhost:5116/api/auth/login
+GET     200     http://localhost:5116/api/categories
+GET     200     http://localhost:5116/api/products
+GET     200     http://localhost:5116/api/users
+
+## Dokumentasi API: Swagger UI

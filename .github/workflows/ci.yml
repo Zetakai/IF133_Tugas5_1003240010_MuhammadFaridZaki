@@ -1,0 +1,74 @@
+# Setiap push / pull request: build + test backend, frontend, lalu test E2E di browser.
+# Jadi kalau ada perubahan yang merusak fitur lain, ketahuan di sini sebelum demo.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Build dan test integrasi backend
+        run: dotnet test backend/InvenToko.slnx
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Unit test (Vitest)
+        run: npm test
+      - name: Build production
+        run: npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Bikin secret sementara khusus CI
+        run: |
+          PW="Ci$(openssl rand -hex 8)9"
+          echo "::add-mask::$PW"
+          echo "ADMIN_PW=$PW" >> "$GITHUB_ENV"
+      - name: Jalankan backend (database baru, migration otomatis)
+        run: |
+          Jwt__Key="$(openssl rand -base64 48)" SeedAdmin__Password="$ADMIN_PW" \
+            nohup dotnet run --project backend/InvenToko.Api --launch-profile http > backend.log 2>&1 &
+      - name: Jalankan frontend
+        run: |
+          cd frontend && npm ci
+          nohup npx ng serve --port 4200 > ../frontend.log 2>&1 &
+      - name: Tunggu backend dan frontend siap
+        run: |
+          for i in $(seq 1 90); do
+            curl -sf http://localhost:5116/api/products > /dev/null && curl -sf http://localhost:4200 > /dev/null && exit 0
+            sleep 2
+          done
+          cat backend.log frontend.log
+          exit 1
+      - name: Test E2E (Playwright + Google Chrome)
+        working-directory: e2e
+        run: |
+          npm ci
+          E2E_ADMIN_PASSWORD="$ADMIN_PW" npx playwright test

@@ -1,0 +1,127 @@
+Using launch settings from ~/IF133_Tugas5_1003240010_MuhammadFaridZaki/backend/InvenToko.Api/Properties/launchSettings.json...
+Building...
+19:17:08 info: InvenToko.Api[0] Environment: Development
+19:17:08 info: InvenToko.Api[0] CORS origin yang diizinkan: http://localhost:4200
+19:17:08 info: Microsoft.EntityFrameworkCore.Migrations[20411] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+19:17:08 info: Microsoft.EntityFrameworkCore.Migrations[20402] Applying migration '20261019030354_InitialCreate'.
+19:17:08 info: Microsoft.EntityFrameworkCore.Migrations[20402] Applying migration '20261026053756_AddCategoryAndSeedData'.
+19:17:09 warn: Microsoft.EntityFrameworkCore.Migrations[20410] The migration operation 'PRAGMA foreign_keys = 0; ' from migration 'AddCategoryAndSeedData' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+19:17:09 info: Microsoft.EntityFrameworkCore.Migrations[20402] Applying migration '20261109175658_AddUsers'.
+19:17:09 info: Microsoft.EntityFrameworkCore.Migrations[20402] Applying migration '20261214120324_AddProductAudit'.
+19:17:09 info: DbInitializer[0] Akun admin 'admin' dibuat.
+19:17:09 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://localhost:5116
+19:17:09 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+19:17:09 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Development
+19:17:09 info: Microsoft.Hosting.Lifetime[0] Content root path: ~/IF133_Tugas5_1003240010_MuhammadFaridZaki/backend/InvenToko.Api
+19:17:10 dbug: InvenToko.Api.Services.ProductService[0] Ambil 5 produk (filter categoryId=(null), search=(null))
+19:17:10 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (108 ms) user=anonim traceId=00-528acec54d3f24dd0b09712eebe8030c-8e1b15c6ddbfd07b-00
+19:17:11 dbug: InvenToko.Api.Services.ProductService[0] Ambil 5 produk (filter categoryId=(null), search=(null))
+19:17:11 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (37 ms) user=anonim traceId=00-cea467ab17b2b032fa97a4d1dd0adad4-e10e3b21fc26ec1a-00
+19:17:11 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (52 ms) user=anonim traceId=00-ed7ec5cda93b8f6d48f5b24f6d3209b0-934bd680273ef454-00
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/auth/login -> 204 (0 ms) user=anonim traceId=00-88937b1d63cea7ca987d9ed3abef42e0-a2e3a1cb4963e80e-00
+19:17:12 warn: InvenToko.Api.Services.AuthService[0] Login gagal: password salah untuk admin
+19:17:12 warn: InvenToko.Api.Errors.GlobalExceptionHandler[0] Login gagal. POST /api/auth/login: Username atau password salah.
+19:17:12 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 401 (66 ms) user=anonim traceId=00-740b1284d7db9860f5313116af92240a-e75d6e65f168089a-00
+19:17:12 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (49 ms) user=anonim traceId=00-679a566ec4d90cbbe244162143590931-1a24dadbb3fbcbff-00
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/categories -> 204 (0 ms) user=anonim traceId=00-d60a6ad5c72604f7a1c50e0913229fce-ed3cf0b868888ae5-00
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/products -> 204 (0 ms) user=anonim traceId=00-24b03a2de3e6303327e866161640c740-8f2a7c5ed4ad6f09-00
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (20 ms) user=admin traceId=00-3e082d5a49eb9fbdc6e6cadd5be181b3-1cfbdd3762cbb95d-00
+19:17:12 dbug: InvenToko.Api.Services.ProductService[0] Ambil 5 produk (filter categoryId=(null), search=(null))
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (20 ms) user=admin traceId=00-4d4fc6ae80bd7405de98362684f84399-ef7ae4cea42e9dff-00
+19:17:12 dbug: InvenToko.Api.Services.ProductService[0] Ambil 5 produk (filter categoryId=(null), search=(null))
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (1 ms) user=anonim traceId=00-2a52007fca99840fb31463b820a6caea-0c4df446800f377d-00
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (1 ms) user=anonim traceId=00-7c1eb5fa9927b19b8c1f159a5f225d4d-44212865a0c471ca-00
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/auth/login -> 204 (0 ms) user=anonim traceId=00-b80922f5d585c1f8f96ccb4c7e873e5a-d878cac15e8ecab8-00
+19:17:12 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (42 ms) user=anonim traceId=00-c501ed0325030591f055d1229dd2ffe1-2ac0442ae795d5aa-00
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/categories -> 204 (0 ms) user=anonim traceId=00-04982dee5afe5739e6ae1e6070ec1419-47a1e4532398fe9b-00
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/products -> 204 (0 ms) user=anonim traceId=00-e83cdee89f7a13ff3c9b2e930b78302c-6ea1ce9b587151f0-00
+19:17:12 dbug: InvenToko.Api.Services.ProductService[0] Ambil 5 produk (filter categoryId=(null), search=(null))
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (1 ms) user=admin traceId=00-812a3753961ecf7f4c45adb4e4087007-dc13688e286598bf-00
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (1 ms) user=admin traceId=00-b68a139f9c08d298e88e2a004fc190df-b373badb4c85977e-00
+19:17:12 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (1 ms) user=admin traceId=00-5473a09bcb3c026879112b94beaba8a5-082ba96d9b8ca4e6-00
+19:17:13 info: InvenToko.Api.Services.ProductService[0] Product 6 dibuat oleh admin: Flashdisk 64GB 31494
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/products -> 201 (55 ms) user=admin traceId=00-1ece85fd68de8fa71201d7606d6c5179-d49da96076d6f872-00
+19:17:13 dbug: InvenToko.Api.Services.ProductService[0] Ambil 6 produk (filter categoryId=(null), search=(null))
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (1 ms) user=admin traceId=00-022c58a7b04fd6dfc1466a9be2ea1784-737218fa2ea74e90-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (1 ms) user=admin traceId=00-c3cf86c5fe4d3066f38db36522847814-dd2b90ecb48ed401-00
+19:17:13 dbug: InvenToko.Api.Services.ProductService[0] Ambil 1 produk (filter categoryId=(null), search=Flashdisk 64GB 31494)
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (8 ms) user=anonim traceId=00-6b5f203ce81d2b4dd831910bf92d0f2e-bcd6149e5867ff02-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/auth/login -> 204 (0 ms) user=anonim traceId=00-d686523898e7806b4b7c220e0b268f52-6ba3e2afdf6b7cd6-00
+19:17:13 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (39 ms) user=anonim traceId=00-6919440bd52f9f3f21c747b4e269a48e-27b98959ebb4fa19-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/categories -> 204 (0 ms) user=anonim traceId=00-0bd7f833394df9137871ef5f072bdb22-91d5717eaf76eacd-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/products -> 204 (0 ms) user=anonim traceId=00-6fad88268fa42dbb2152b7d022ad8b4a-903f30a89e125ab6-00
+19:17:13 dbug: InvenToko.Api.Services.ProductService[0] Ambil 6 produk (filter categoryId=(null), search=(null))
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (1 ms) user=admin traceId=00-05cc194e03b884a92d719fc3290d25fb-22bb9bbe1472ffe8-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (0 ms) user=admin traceId=00-5b14eb7000888c7541ad02a620c7f03b-5953509fd15fa8ed-00
+19:17:13 dbug: InvenToko.Api.Services.ProductService[0] Ambil 6 produk (filter categoryId=(null), search=(null))
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (1 ms) user=admin traceId=00-6fcb3d8dc1919ce83c8195976d28ae5e-82f016c2a15182ef-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (1 ms) user=admin traceId=00-d11f052674fcef15a3edaad910131e64-200fb9f9cf95e55a-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/products/6 -> 204 (0 ms) user=anonim traceId=00-50d1dee107383078f9bd698c63ab4f43-8bb2c85b6ab14f98-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (1 ms) user=admin traceId=00-4fafdf48617f30cfda8fdc4b8907f761-383b9240512368cf-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products/6 -> 200 (15 ms) user=admin traceId=00-9d3adb2ba273686426f5328204b92f52-7aac871bc7355043-00
+19:17:13 info: InvenToko.Api.Services.ProductService[0] Product 6 diubah oleh admin
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP PUT /api/products/6 -> 204 (13 ms) user=admin traceId=00-65e3b200a497d3a806014e68bdef2af1-c38d38c90ff84bef-00
+19:17:13 dbug: InvenToko.Api.Services.ProductService[0] Ambil 6 produk (filter categoryId=(null), search=(null))
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (0 ms) user=admin traceId=00-3c65d12cd37e9b66de338f6075c97556-d651a5ffc8a5dbfa-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (0 ms) user=admin traceId=00-15bb60338964b517bdf1ab94b4a7f6ef-5763084c54b99d0b-00
+19:17:13 dbug: InvenToko.Api.Services.ProductService[0] Ambil 1 produk (filter categoryId=(null), search=Flashdisk 128GB 31494)
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (1 ms) user=anonim traceId=00-cec17104e5ecc24343fba9f092426bd9-61c0f839e22143f4-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/auth/login -> 204 (0 ms) user=anonim traceId=00-e198a2a95b51b14a7b8d2a3231fc9e39-63fae2d98375faae-00
+19:17:13 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (40 ms) user=anonim traceId=00-618c428818178229a9243d43ebc213f1-4adb503d852f16ef-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/categories -> 204 (0 ms) user=anonim traceId=00-45423e6fa2d6c7b023966f64c2e3136b-ace9a45b366c2469-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/products -> 204 (0 ms) user=anonim traceId=00-9175e245b017f27d57fd3699f13ceb24-55a6e2587dfe1adf-00
+19:17:13 dbug: InvenToko.Api.Services.ProductService[0] Ambil 6 produk (filter categoryId=(null), search=(null))
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (1 ms) user=admin traceId=00-f14aaef32e9508784179c80f15e509a2-dd9d3db85f8d915a-00
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (0 ms) user=admin traceId=00-61005619f38a4962589f665d7cad0fb7-7bfbb121a3585843-00
+19:17:13 dbug: InvenToko.Api.Services.ProductService[0] Ambil 1 produk (filter categoryId=(null), search=Flashdisk 128GB 31494)
+19:17:13 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (1 ms) user=anonim traceId=00-99974201a377588c0a3e661bb79e30c7-4795c2204d3542b4-00
+19:17:14 dbug: InvenToko.Api.Services.ProductService[0] Ambil 6 produk (filter categoryId=(null), search=(null))
+19:17:14 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (0 ms) user=admin traceId=00-2ac9f07dedc560506b8166de8e45c1ed-f475dffc96dbf4dd-00
+19:17:14 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (0 ms) user=admin traceId=00-74d8f3e73fdfdea748cfe798c45f10ca-4db6d7674871a21a-00
+19:17:14 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/products/6 -> 204 (0 ms) user=anonim traceId=00-cddc851ff3659d84c4c5a4c7456327ed-cede34e076d994d6-00
+19:17:14 info: InvenToko.Api.Services.ProductService[0] Product 6 dihapus oleh admin
+19:17:14 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP DELETE /api/products/6 -> 204 (9 ms) user=admin traceId=00-14246e4d4a1c2a1dea3f5d989ddf89b6-e1a5a56c46526190-00
+19:17:14 warn: InvenToko.Api.Errors.GlobalExceptionHandler[0] Product tidak ditemukan. GET /api/products/6: Product dengan id 6 tidak ada di database.
+19:17:14 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products/6 -> 404 (1 ms) user=anonim traceId=00-199a813b0a1df7485fce865054f92ea1-8fe625ac6367650e-00
+19:17:14 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/auth/login -> 204 (0 ms) user=anonim traceId=00-2d5aac136485e567f07efa5f541bc9e7-8effe2d28c15d26e-00
+19:17:14 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:17:14 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (40 ms) user=anonim traceId=00-0d5cbf38ef8e89d8fa9082f518f47b60-f7dce6e05f553f6a-00
+19:17:14 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/categories -> 204 (0 ms) user=anonim traceId=00-caefaeddc6f0b953f5c73ac21093a515-9e2ae7e97305db55-00
+19:17:14 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/products -> 204 (0 ms) user=anonim traceId=00-666906ab1b5d58792b820e062168b224-dde48428e4155276-00
+19:17:14 dbug: InvenToko.Api.Services.ProductService[0] Ambil 5 produk (filter categoryId=(null), search=(null))
+19:17:14 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (0 ms) user=admin traceId=00-7714605c8f9ecfe4d0c3c661e4f9648b-8fda49832c5d3f29-00
+19:17:14 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (0 ms) user=admin traceId=00-998b06e29119560773e406d6810d5d16-78f7dea615f97525-00
+19:17:14 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (0 ms) user=admin traceId=00-78c4e44ee5317dcb63defe2dd648f4de-006df5dcd5bc41ab-00
+19:17:14 warn: Validation[0] Validasi gagal di POST /api/products, field: Name
+19:17:14 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/products -> 400 (5 ms) user=admin traceId=00-55ac7519ec62f1fab930a6f9f94abce8-325522d4502dd05d-00
+19:17:14 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/products -> 401 (2 ms) user=anonim traceId=00-7d10972734b031731aaef3276f1980a1-5182930fcd6f63f3-00
+19:17:14 info: InvenToko.Api.Services.AuthService[0] User baru terdaftar: kasir_31494 (id 2)
+19:17:14 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/register -> 201 (49 ms) user=anonim traceId=00-66b826f84ecdda77cbb37fbe24e826b7-b3dd3a690c463fb3-00
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/auth/login -> 204 (0 ms) user=anonim traceId=00-bfb6e64e55148975df4f1ab76455fb36-201745a92aba7a75-00
+19:17:15 info: InvenToko.Api.Services.AuthService[0] Login berhasil: kasir_31494 (User)
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (41 ms) user=anonim traceId=00-648ea924863487f7a29269abb1a4228f-ceb552e1ee95e271-00
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/categories -> 204 (0 ms) user=anonim traceId=00-6e3f1590597b9dc8bc9726d38e94ea93-fc08ef2579a156ac-00
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/products -> 204 (0 ms) user=anonim traceId=00-21f8dc0e1b4c1dca1dce044dae74cd2a-86910476f6fa80fc-00
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (0 ms) user=kasir_31494 traceId=00-c527d7599038a61135b5788070365b6c-0979ed6edeeea395-00
+19:17:15 dbug: InvenToko.Api.Services.ProductService[0] Ambil 5 produk (filter categoryId=(null), search=(null))
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (0 ms) user=kasir_31494 traceId=00-ac746a9566bb5b75f34f76fe49dc1989-defe5722c5dd4d17-00
+19:17:15 dbug: InvenToko.Api.Services.ProductService[0] Ambil 5 produk (filter categoryId=(null), search=(null))
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (0 ms) user=kasir_31494 traceId=00-6e8f099e5fb6d65e09d362f66044e40b-2f541845424dd655-00
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (0 ms) user=kasir_31494 traceId=00-c6c30b10cf6caae9d5719f5847bae0b1-bb4c0d545d0232e6-00
+19:17:15 info: InvenToko.Api.Services.AuthService[0] Login berhasil: kasir_31494 (User)
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (39 ms) user=anonim traceId=00-77cf5e01a9cfcbbdc766e2e8f678253a-d9b0db0d9b206bb3-00
+19:17:15 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP DELETE /api/products/1 -> 403 (1 ms) user=kasir_31494 traceId=00-4b4e5e5199dfd588d93bf309f67df8a8-d3209445f07821be-00
+19:17:15 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (39 ms) user=kasir_31494 traceId=00-8498a8eec4035a5e583e1d6e4de4ea0b-02bfd937408ca107-00
+19:17:15 dbug: InvenToko.Api.Services.ProductService[0] Ambil 5 produk (filter categoryId=(null), search=(null))
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/categories -> 200 (0 ms) user=admin traceId=00-1bd44fe527237253a5d674bf3f8bfde8-d5fcf62fe511d597-00
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (0 ms) user=admin traceId=00-c5faa3f54b924221d265008350f6a35e-6fc85fef8d2de301-00
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/users -> 204 (0 ms) user=anonim traceId=00-4d79e096e7b272cdf102acdb4f064bec-11a0f5f6a90d139f-00
+19:17:15 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/users -> 200 (8 ms) user=admin traceId=00-ad18acf5ebf5d0c33f2cac9e3322cb98-a28ab0da76cde2ac-00
+19:17:16 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:17:16 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (39 ms) user=anonim traceId=00-111d650834fc386030fd2d8ade1fb7e2-5d79e80d54c9e19c-00
+19:17:16 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/users -> 200 (0 ms) user=admin traceId=00-4dcfad6eceb7d6b913c2bc86a4bd863a-c647bf8be7e01513-00

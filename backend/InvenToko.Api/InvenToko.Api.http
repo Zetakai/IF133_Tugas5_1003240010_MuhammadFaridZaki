@@ -1,0 +1,59 @@
+# Contoh request untuk dicoba langsung dari VS Code (ekstensi REST Client) atau Rider.
+# Jalankan login dulu, salin accessToken ke variabel @token di bawah.
+
+@api = http://localhost:5116/api
+@token = tempel-accessToken-di-sini
+
+### Login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "username": "admin", "password": "isi-password-admin" }
+
+### Daftar akun baru (otomatis role User)
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{ "username": "kasir1", "password": "Kasir12345" }
+
+### Siapa yang sedang login
+GET {{api}}/auth/me
+Authorization: Bearer {{token}}
+
+### Daftar produk (boleh tanpa login), bisa ?search= dan ?categoryId=
+GET {{api}}/products?search=mouse
+
+### Detail produk
+GET {{api}}/products/1
+
+### Tambah produk
+POST {{api}}/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Flashdisk 64GB", "description": "USB 3.2", "price": 85000, "stock": 20, "categoryId": 3 }
+
+### Ubah produk
+PUT {{api}}/products/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Keyboard Mechanical", "description": "Keyboard 75% hot-swap", "price": 375000, "stock": 4, "categoryId": 3 }
+
+### Hapus produk (khusus Admin)
+DELETE {{api}}/products/1
+Authorization: Bearer {{token}}
+
+### Contoh request salah: nama isinya spasi, harga minus -> 400
+POST {{api}}/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "   ", "price": -5 }
+
+### Daftar kategori
+GET {{api}}/categories
+
+### Daftar pengguna (khusus Admin)
+GET {{api}}/users
+Authorization: Bearer {{token}}

@@ -1,0 +1,153 @@
+$ dotnet build backend/InvenToko.slnx --no-incremental
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  InvenToko.Api -> ~/IF133_Tugas5_1003240010_MuhammadFaridZaki/backend/InvenToko.Api/bin/Debug/net10.0/InvenToko.Api.dll
+  InvenToko.Api.Tests -> ~/IF133_Tugas5_1003240010_MuhammadFaridZaki/backend/InvenToko.Api.Tests/bin/Debug/net10.0/InvenToko.Api.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.25
+
+$ dotnet test backend/InvenToko.slnx --no-build --logger "console;verbosity=normal"
+Test run for ~/IF133_Tugas5_1003240010_MuhammadFaridZaki/backend/InvenToko.Api.Tests/bin/Debug/net10.0/InvenToko.Api.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.12)
+[xUnit.net 00:00:00.04]   Discovering: InvenToko.Api.Tests
+[xUnit.net 00:00:00.07]   Discovered:  InvenToko.Api.Tests
+[xUnit.net 00:00:00.08]   Starting:    InvenToko.Api.Tests
+19:16:51 info: InvenToko.Api[0] Environment: Testing
+19:16:51 info: InvenToko.Api[0] Environment: Testing
+19:16:51 info: InvenToko.Api[0] Environment: Testing
+19:16:51 info: InvenToko.Api[0] CORS origin yang diizinkan: http://localhost:4200
+19:16:51 info: InvenToko.Api[0] CORS origin yang diizinkan: http://localhost:4200
+19:16:51 info: InvenToko.Api[0] CORS origin yang diizinkan: http://localhost:4200
+19:16:51 warn: Microsoft.EntityFrameworkCore.Migrations[20410] The migration operation 'PRAGMA foreign_keys = 0; ' from migration 'AddCategoryAndSeedData' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+19:16:51 warn: Microsoft.EntityFrameworkCore.Migrations[20410] The migration operation 'PRAGMA foreign_keys = 0; ' from migration 'AddCategoryAndSeedData' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+19:16:51 warn: Microsoft.EntityFrameworkCore.Migrations[20410] The migration operation 'PRAGMA foreign_keys = 0; ' from migration 'AddCategoryAndSeedData' cannot be executed in a transaction. If the app is terminated or an unrecoverable error occurs while this operation is being executed then the migration will be left in a partially applied state and would need to be reverted manually before it can be applied again. Create a separate migration that contains just this operation.
+19:16:52 info: DbInitializer[0] Akun admin 'admin' dibuat.
+19:16:52 info: DbInitializer[0] Akun admin 'admin' dibuat.
+19:16:52 info: DbInitializer[0] Akun admin 'admin' dibuat.
+19:16:52 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+19:16:52 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Testing
+19:16:52 info: Microsoft.Hosting.Lifetime[0] Content root path: ~/IF133_Tugas5_1003240010_MuhammadFaridZaki/backend/InvenToko.Api
+19:16:52 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+19:16:52 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+19:16:52 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Testing
+19:16:52 info: Microsoft.Hosting.Lifetime[0] Content root path: ~/IF133_Tugas5_1003240010_MuhammadFaridZaki/backend/InvenToko.Api
+19:16:52 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Testing
+19:16:52 info: Microsoft.Hosting.Lifetime[0] Content root path: ~/IF133_Tugas5_1003240010_MuhammadFaridZaki/backend/InvenToko.Api
+19:16:52 warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3] Failed to determine the https port for redirect.
+19:16:52 warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3] Failed to determine the https port for redirect.
+19:16:52 warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3] Failed to determine the https port for redirect.
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/auth/me -> 401 (30 ms) user=anonim traceId=00-7844e82a3b5312fe3fd33689dc277cc3-6e0561b549504c73-00
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (105 ms) user=anonim traceId=00-497b06480f83d34741c525575ed7fdb6-9fc922ebf32ae0c9-00
+19:16:52 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:16:52 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (95 ms) user=anonim traceId=00-df2dca8136845191c9d6562da1471793-fdd9649f59869b4b-00
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (138 ms) user=anonim traceId=00-aab3f7f6aa99d7433074177c72dfc09d-163de498cb246e20-00
+19:16:52 warn: Auth[0] Token ditolak: SecurityTokenSignatureKeyNotFoundException
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/auth/me -> 401 (14 ms) user=anonim traceId=00-d01244e625cb70edf2a037e72abcabfc-89d685174c696780-00
+19:16:52 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (43 ms) user=anonim traceId=00-a203cd787c94d7059bf0f9c2a998647b-1b4f73d4abd50402-00
+19:16:52 warn: InvenToko.Api.Errors.GlobalExceptionHandler[0] Product tidak ditemukan. PUT /api/products/99999: Product dengan id 99999 tidak ada di database.
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP PUT /api/products/99999 -> 404 (17 ms) user=admin traceId=00-e62ad6371f521535dc18afe82ae7ba1f-8e0b9bad976f3468-00
+19:16:52 info: InvenToko.Api.Services.CategoryService[0] Category 4 dibuat: Kategori Sementara
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products -> 200 (6 ms) user=anonim traceId=00-6a265ad55bd79eb01c60b7746dd97911-f2c0f2729fdc91ef-00
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/categories -> 201 (46 ms) user=admin traceId=00-416ab661d1f0ef82347cb9917078df07-514cdfe638b396c6-00
+19:16:52 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (40 ms) user=anonim traceId=00-ba82ecd839d0b163759ca74eb5722761-abcb4ebb8327789d-00
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/users -> 200 (9 ms) user=admin traceId=00-cb7738b901be9ba71f13ee97abb8d7c1-6fa41f739484ed11-00
+19:16:52 info: InvenToko.Api.Services.ProductService[0] Product 6 dibuat oleh admin: Barang Sementara
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/products -> 201 (37 ms) user=admin traceId=00-33c550c72e0df988c15f01b60692154e-ee07bdd75253aea2-00
+19:16:52 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (41 ms) user=anonim traceId=00-52d7dcacc379a4b2097641964b347b25-f90b0de6b241ded8-00
+19:16:52 warn: InvenToko.Api.Errors.GlobalExceptionHandler[0] Validasi bisnis gagal di POST /api/products: Category dengan id 999 tidak ditemukan.
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/products -> 400 (18 ms) user=admin traceId=00-8e9e8a19547cf3ab6aab427555f5f607-d81fbd8c2ebcd2f0-00
+19:16:52 warn: InvenToko.Api.Services.AuthService[0] Login gagal: password salah untuk admin
+19:16:52 warn: InvenToko.Api.Errors.GlobalExceptionHandler[0] Login gagal. POST /api/auth/login: Username atau password salah.
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 401 (41 ms) user=anonim traceId=00-66f3e0a4e207f0c79907aca4245b8c60-6d824697a9796edf-00
+19:16:52 warn: InvenToko.Api.Errors.GlobalExceptionHandler[0] Username sudah dipakai. POST /api/auth/register: Username 'admin' sudah terdaftar, pakai username lain.
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/register -> 409 (6 ms) user=anonim traceId=00-ca4c2d1b142ab286fe56202805725133-cdd91f3d9745e546-00
+19:16:52 info: InvenToko.Api.Services.CategoryService[0] Category 4 dihapus, 1 produk jadi tanpa kategori
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP DELETE /api/categories/4 -> 204 (49 ms) user=admin traceId=00-31fc62ffc3434f5643de404ee084c6b3-f3e0b8ec53936fb8-00
+  Passed InvenToko.Api.Tests.AuthTests.Me_tanpa_token_401 [936 ms]
+  Passed InvenToko.Api.Tests.ProductTests.Search_nama_produk_tidak_peduli_huruf_besar_kecil [1 s]
+  Passed InvenToko.Api.Tests.AuthTests.Token_dipalsukan_ditolak_401 [114 ms]
+  Passed InvenToko.Api.Tests.ProductTests.Update_produk_yang_tidak_ada_404 [64 ms]
+  Passed InvenToko.Api.Tests.ProductTests.GetAll_tanpa_login_dapat_data_contoh [8 ms]
+  Passed InvenToko.Api.Tests.AuthTests.Daftar_user_pakai_role_Admin_200 [53 ms]
+  Passed InvenToko.Api.Tests.ProductTests.Create_kategori_tidak_ada_400 [62 ms]
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products/6 -> 200 (7 ms) user=anonim traceId=00-97baa5964cf8dd5046f7445364de3eee-270aeab7c1e9801f-00
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/products -> 204 (0 ms) user=anonim traceId=00-747559af2b54cb54b52f34e5e595f775-09979f51d0167c3d-00
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP OPTIONS /api/products -> 204 (0 ms) user=anonim traceId=00-31914675b3945888781bb0e4865a41de-6ed75d6cfc0764cc-00
+19:16:52 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (41 ms) user=anonim traceId=00-dc275cb81b6720fdf556394d714a93c4-95d51afb6d549581-00
+19:16:52 warn: Validation[0] Validasi gagal di POST /api/products, field: $, dto
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/products -> 400 (3 ms) user=admin traceId=00-996423401152c42de8c5955b28d3dbdd-d7b178a065ab5df2-00
+19:16:52 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (39 ms) user=anonim traceId=00-a36f31c3afb8feaafa2f70efe4edd599-b1e436cc17b47818-00
+19:16:52 warn: Validation[0] Validasi gagal di POST /api/auth/register, field: Password
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/register -> 400 (0 ms) user=anonim traceId=00-a3b2314d86392149a885122a2c353df2-a9c8285926fd2ce2-00
+  Passed InvenToko.Api.Tests.AuthTests.Login_password_salah_ditolak_401 [42 ms]
+  Passed InvenToko.Api.Tests.AuthTests.Register_username_sudah_dipakai_409 [7 ms]
+  Passed InvenToko.Api.Tests.CategoryAndCorsTests.Hapus_kategori_produknya_tetap_ada_tanpa_kategori [1 s]
+  Passed InvenToko.Api.Tests.CategoryAndCorsTests.Cors_origin_frontend_diizinkan [2 ms]
+  Passed InvenToko.Api.Tests.CategoryAndCorsTests.Cors_origin_asing_tidak_dapat_header [1 ms]
+  Passed InvenToko.Api.Tests.ProductTests.Json_rusak_400_dengan_pesan_jelas [46 ms]
+  Passed InvenToko.Api.Tests.AuthTests.Login_admin_benar_dapat_token [40 ms]
+19:16:52 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (42 ms) user=anonim traceId=00-36c07623ad86b45a6eb2dd67d09f35f3-a835afd79f647e46-00
+19:16:52 warn: InvenToko.Api.Errors.GlobalExceptionHandler[0] Nama category sudah dipakai. POST /api/categories: Category dengan nama 'Elektronik' sudah ada.
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/categories -> 409 (2 ms) user=admin traceId=00-511f4a5add4ce2a782b9d0b0d50de47f-77e6810cf4e66870-00
+19:16:52 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (42 ms) user=anonim traceId=00-98b8cd105961f17ac82bf67ea214931b-976f4dbe4fb25012-00
+19:16:52 info: Microsoft.Hosting.Lifetime[0] Application is shutting down...
+19:16:52 warn: Validation[0] Validasi gagal di POST /api/products, field: Name, Price, Stock
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/products -> 400 (0 ms) user=admin traceId=00-99bb1f483841afd46662df5affd88c61-d6879fea37b2e11d-00
+19:16:52 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (40 ms) user=anonim traceId=00-03810747097621119a70874cb643026e-074b013fe5569538-00
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/auth/me -> 200 (6 ms) user=admin traceId=00-c9a6f91d852c378ae609071f8de22f35-e19a4b1a2838725e-00
+19:16:52 info: InvenToko.Api.Services.AuthService[0] Login berhasil: admin (Admin)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (38 ms) user=anonim traceId=00-e151d592fe5d159347fa7ba557d48267-9b543b55c18a676d-00
+19:16:52 info: InvenToko.Api.Services.ProductService[0] Product 6 dibuat oleh admin: Flashdisk 64GB
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/products -> 201 (5 ms) user=admin traceId=00-6ba4ec244bd222168ed5a1a54b29f3cd-b8ba394302aba74a-00
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products/6 -> 200 (3 ms) user=anonim traceId=00-360f6c9b5f79a1dbbbc3d5e1795350d5-8c24f5e7e32c474b-00
+19:16:52 info: InvenToko.Api.Services.ProductService[0] Product 6 diubah oleh admin
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP PUT /api/products/6 -> 204 (3 ms) user=admin traceId=00-ac9a93f59e56d6851591694826328b5e-405d43ab91101009-00
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products/6 -> 200 (0 ms) user=anonim traceId=00-4ddd1b2aa13647134ffd3368208238e0-4f79cf00ce43bfe8-00
+19:16:52 info: InvenToko.Api.Services.AuthService[0] User baru terdaftar: user_3e38e907 (id 2)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/register -> 201 (42 ms) user=anonim traceId=00-b33a6dd86df43848b68c2e5fe9a3a93f-f2ad8d9335a254bf-00
+19:16:52 info: InvenToko.Api.Services.ProductService[0] Product 6 dihapus oleh admin
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP DELETE /api/products/6 -> 204 (5 ms) user=admin traceId=00-1dd4a60113739039c5282b1abd8be4e3-fb5701d420714479-00
+19:16:52 warn: InvenToko.Api.Errors.GlobalExceptionHandler[0] Product tidak ditemukan. GET /api/products/6: Product dengan id 6 tidak ada di database.
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products/6 -> 404 (0 ms) user=anonim traceId=00-f296def12fd5898d3e1eedfd7ee62a61-cf1e7cc10ef38c53-00
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/products -> 401 (0 ms) user=anonim traceId=00-9641134e73de8868d9d0204d8d32bd5a-4deaac481a5edac8-00
+19:16:52 info: InvenToko.Api.Services.AuthService[0] Login berhasil: user_3e38e907 (User)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (39 ms) user=anonim traceId=00-7c6a183b095a401573738bf409659f80-faea702a14707e13-00
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/users -> 403 (1 ms) user=user_3e38e907 traceId=00-2d40505ef44bea609966f13996b83f97-395f4e31d2c563a4-00
+19:16:52 info: Microsoft.Hosting.Lifetime[0] Application is shutting down...
+19:16:52 info: InvenToko.Api.Services.AuthService[0] User baru terdaftar: user_9ff28a0e (id 2)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/register -> 201 (44 ms) user=anonim traceId=00-018bf42559bd6797e8ca57e7c374e9ae-0b0292996c9945d2-00
+19:16:52 info: InvenToko.Api.Services.AuthService[0] Login berhasil: user_9ff28a0e (User)
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/auth/login -> 200 (44 ms) user=anonim traceId=00-3d4a288dd73050a8500e8f20ef168dba-75310cdd8d1d3833-00
+19:16:52 info: InvenToko.Api.Services.ProductService[0] Product 7 dibuat oleh user_9ff28a0e: Penghapus
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP POST /api/products -> 201 (2 ms) user=user_9ff28a0e traceId=00-d6df2a135cdd09618f8ad56a3222b1db-e19e2ad447fcb3b8-00
+19:16:52 warn: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP DELETE /api/products/7 -> 403 (0 ms) user=user_9ff28a0e traceId=00-bdc7bd76685597de8f08dc903ccd7498-cd37e2097068870c-00
+19:16:52 info: InvenToko.Api.Middleware.RequestLoggingMiddleware[0] HTTP GET /api/products/7 -> 200 (0 ms) user=anonim traceId=00-c448021f3d09af2352b761372f415dac-ec6e38ae688453bf-00
+19:16:52 info: Microsoft.Hosting.Lifetime[0] Application is shutting down...
+[xUnit.net 00:00:01.51]   Finished:    InvenToko.Api.Tests
+  Passed InvenToko.Api.Tests.AuthTests.Register_password_lemah_ditolak_400 [2 ms]
+  Passed InvenToko.Api.Tests.CategoryAndCorsTests.Create_kategori_nama_dobel_409 [45 ms]
+  Passed InvenToko.Api.Tests.ProductTests.Create_data_tidak_valid_400_dengan_error_per_field [45 ms]
+  Passed InvenToko.Api.Tests.AuthTests.Me_pakai_token_200_dan_passwordHash_tidak_ikut [48 ms]
+  Passed InvenToko.Api.Tests.ProductTests.Crud_lengkap_create_read_update_delete [72 ms]
+  Passed InvenToko.Api.Tests.ProductTests.Create_tanpa_token_401 [1 ms]
+  Passed InvenToko.Api.Tests.AuthTests.Daftar_user_pakai_role_User_ditolak_403 [94 ms]
+  Passed InvenToko.Api.Tests.ProductTests.User_biasa_boleh_tambah_produk_tapi_tidak_boleh_hapus [93 ms]
+
+Test Run Successful.
+Total tests: 22
+     Passed: 22
+ Total time: 1.7814 Seconds

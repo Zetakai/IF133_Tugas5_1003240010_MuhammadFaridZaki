@@ -1,0 +1,62 @@
+$ npm run build
+
+> inventoko-web@0.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-EMJYG2MF.js    | main          | 280.84 kB |                75.86 kB
+styles-YPUUMTDY.css | styles        |   6.39 kB |                 1.67 kB
+
+                    | Initial total | 287.23 kB |                77.53 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-Dm7x3KyL.js   | -             |  49.39 kB |                10.49 kB
+chunk-D_QtPaaY.js   | product-list  |   8.19 kB |                 2.81 kB
+chunk-CQK0NyIS.js   | category-list |   6.37 kB |                 2.10 kB
+chunk-2O-t6oLa.js   | product-form  |   5.96 kB |                 2.22 kB
+chunk-iNKWgX6G.js   | register      |   4.35 kB |                 1.66 kB
+chunk-9dbGcSj5.js   | login         |   2.91 kB |                 1.27 kB
+chunk-CB3wqbAn.js   | user-list     |   1.92 kB |               945 bytes
+chunk-CiuWOtqA.js   | -             |   1.19 kB |               378 bytes
+chunk-t0kNRPr_.js   | -             | 580 bytes |               580 bytes
+chunk-B-7uEsPn.js   | -             | 553 bytes |               553 bytes
+
+Application bundle generation complete. [1.381 seconds] - 2026-12-14T12:17:00.222Z
+
+Output location: ~/IF133_Tugas5_1003240010_MuhammadFaridZaki/frontend/dist/frontend
+
+
+$ npm test
+❯ Building...
+✔ Building...
+Application bundle generation complete. [0.782 seconds] - 2026-12-14T12:17:01.434Z
+
+
+ RUN  v5.1.2 ~/IF133_Tugas5_1003240010_MuhammadFaridZaki/frontend
+
+ ✓ |frontend| src/app/core/auth.service.spec.ts > AuthService > login berhasil menyimpan token dan role 16ms
+ ✓ |frontend| src/app/core/auth.service.spec.ts > AuthService > logout menghapus sesi 2ms
+ ✓ |frontend| src/app/core/auth.service.spec.ts > AuthService > sesi yang sudah kedaluwarsa tidak dipakai lagi waktu halaman dibuka 1ms
+ ✓ |frontend| src/app/core/api.services.spec.ts > ProductService > getAll mengirim search dan categoryId sebagai query string 12ms
+ ✓ |frontend| src/app/core/api.services.spec.ts > ProductService > getAll tanpa filter tidak mengirim query string 2ms
+ ✓ |frontend| src/app/core/api.services.spec.ts > ProductService > update memakai PUT dan delete memakai DELETE ke /products/{id} 2ms
+ ✓ |frontend| src/app/core/api-error.spec.ts > toApiError > error validasi 400 dipecah per field dengan key huruf kecil 2ms
+ ✓ |frontend| src/app/core/api-error.spec.ts > toApiError > detail lebih diutamakan daripada title 0ms
+ ✓ |frontend| src/app/core/api-error.spec.ts > toApiError > status 0 artinya backend tidak bisa dihubungi 0ms
+ ✓ |frontend| src/app/core/auth.interceptor.spec.ts > authInterceptor > menempelkan token ke request API 14ms
+ ✓ |frontend| src/app/core/auth.interceptor.spec.ts > authInterceptor > tidak mengirim token ke domain lain 2ms
+ ✓ |frontend| src/app/core/auth.interceptor.spec.ts > authInterceptor > kalau API balas 401, user dikeluarkan lalu diarahkan ke login 3ms
+ ✓ |frontend| src/app/core/guards.spec.ts > guards > authGuard: belum login diarahkan ke /login dengan returnUrl 13ms
+ ✓ |frontend| src/app/core/guards.spec.ts > guards > authGuard: sudah login boleh lewat 2ms
+ ✓ |frontend| src/app/core/guards.spec.ts > guards > adminGuard: role User ditolak dan dibalikin ke /produk 2ms
+ ✓ |frontend| src/app/core/guards.spec.ts > guards > adminGuard: role Admin boleh lewat 1ms
+ ✓ |frontend| src/app/app.spec.ts > App > tamu melihat tombol Masuk dan tidak melihat menu Pengguna 33ms
+ ✓ |frontend| src/app/app.spec.ts > App > admin melihat nama, role, dan menu Pengguna 7ms
+
+ Test Files  6 passed (6)
+      Tests  18 passed (18)
+   Start at  19:17:01
+   Duration  618ms (environment 61%, setup 28%, tests 4%, import 4%, transform 1%, worker 1%)
+
