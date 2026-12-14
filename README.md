@@ -1,5 +1,7 @@
 # InvenToko: aplikasi inventaris toko (full-stack)
 
+[![CI](https://github.com/Zetakai/IF133_Tugas5_1003240010_MuhammadFaridZaki/actions/workflows/ci.yml/badge.svg)](https://github.com/Zetakai/IF133_Tugas5_1003240010_MuhammadFaridZaki/actions/workflows/ci.yml)
+
 Tugas 5 IF133 Pemrograman .NET, presentasi milestone integrasi full-stack.
 
 | | |
