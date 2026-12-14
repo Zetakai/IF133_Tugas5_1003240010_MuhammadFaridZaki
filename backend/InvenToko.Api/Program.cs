@@ -110,7 +110,7 @@ if (!EF.IsDesignTime && (string.IsNullOrWhiteSpace(jwt.Key) || Encoding.UTF8.Get
 {
     throw new InvalidOperationException(
         "Jwt:Key belum diset atau kurang dari 32 karakter. " +
-        "Set dulu: dotnet user-secrets set \"Jwt:Key\" \"<kunci-acak-minimal-32-karakter>\" --project InvenToko.Api");
+        "Set dulu: dotnet user-secrets set \"Jwt:Key\" \"<kunci-acak-minimal-32-karakter>\" --project backend/InvenToko.Api");
 }
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -201,9 +201,9 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "IF133 Tugas 2 Final - Product & Category API",
+        Title = "InvenToko API - Inventaris Toko",
         Version = "v1",
-        Description = "DTO, validasi, error handling, logging, CORS, dan JWT. Login dulu di /api/auth/login lalu klik Authorize."
+        Description = "Backend aplikasi InvenToko (IF133 Tugas 5). Login dulu di /api/auth/login lalu klik Authorize."
     });
 
     // tombol "Authorize" di swagger buat masukin token
@@ -226,7 +226,8 @@ app.Logger.LogInformation("Environment: {Environment}", app.Environment.Environm
 app.Logger.LogInformation("CORS origin yang diizinkan: {Origins}",
     allowedOrigins.Length > 0 ? string.Join(", ", allowedOrigins) : "(tidak ada)");
 
-await AdminSeeder.SeedAsync(app.Services);
+// migration + akun admin pertama
+await DbInitializer.InitializeAsync(app.Services);
 
 // urutan middleware penting:
 // logging paling luar biar status akhirnya (termasuk 500) ikut kecatat
@@ -240,7 +241,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI(options =>
     {
-        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Product & Category API v1");
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "InvenToko API v1");
         // biar swagger langsung kebuka di http://localhost:5116/
         options.RoutePrefix = string.Empty;
     });
@@ -258,3 +259,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// biar project test bisa nyalain aplikasi ini lewat WebApplicationFactory<Program>
+public partial class Program;

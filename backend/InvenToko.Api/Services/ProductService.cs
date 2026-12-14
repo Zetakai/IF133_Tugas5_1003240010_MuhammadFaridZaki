@@ -19,7 +19,7 @@ public class ProductService
         _logger = logger;
     }
 
-    public async Task<List<ProductDto>> GetAllAsync(int? categoryId)
+    public async Task<List<ProductDto>> GetAllAsync(int? categoryId, string? search)
     {
         var query = _db.Products
             .AsNoTracking()
@@ -31,9 +31,16 @@ public class ProductService
             query = query.Where(p => p.CategoryId == categoryId);
         }
 
+        // cari berdasarkan nama produk, huruf besar/kecil dianggap sama
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var keyword = search.Trim().ToLower();
+            query = query.Where(p => p.Name.ToLower().Contains(keyword));
+        }
+
         var products = await query.OrderBy(p => p.Id).ToListAsync();
 
-        _logger.LogDebug("Ambil {Count} produk (filter categoryId={CategoryId})", products.Count, categoryId);
+        _logger.LogDebug("Ambil {Count} produk (filter categoryId={CategoryId}, search={Search})", products.Count, categoryId, search);
         return products.Select(p => p.ToDto()).ToList();
     }
 
@@ -58,7 +65,9 @@ public class ProductService
             Description = dto.Description?.Trim(),
             Price = dto.Price!.Value,
             Stock = dto.Stock!.Value,
-            CategoryId = dto.CategoryId
+            CategoryId = dto.CategoryId,
+            UpdatedAt = DateTime.UtcNow,
+            UpdatedBy = username
         };
 
         _db.Products.Add(product);
@@ -83,6 +92,8 @@ public class ProductService
         product.Price = dto.Price!.Value;
         product.Stock = dto.Stock!.Value;
         product.CategoryId = dto.CategoryId;
+        product.UpdatedAt = DateTime.UtcNow;
+        product.UpdatedBy = username;
 
         await _db.SaveChangesAsync();
 

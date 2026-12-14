@@ -43,6 +43,7 @@ public class AppDbContext : DbContext
             entity.Property(p => p.Description).HasMaxLength(250);
             // sqlite ga punya tipe decimal, jadi disimpan sebagai TEXT biar harganya ga berubah
             entity.Property(p => p.Price).HasColumnType("TEXT");
+            entity.Property(p => p.UpdatedBy).HasMaxLength(30);
 
             // relasi 1 kategori -> banyak produk
             // kalau kategori dihapus, produknya tetap ada tapi CategoryId jadi NULL
@@ -63,11 +64,14 @@ public class AppDbContext : DbContext
             new Category { Id = 2, Name = "Alat Tulis" },
             new Category { Id = 3, Name = "Aksesoris Komputer" });
 
+        // HasData butuh nilai yang tetap, jadi tanggalnya ditulis manual
+        var seedTime = new DateTime(2026, 10, 26, 0, 0, 0, DateTimeKind.Utc);
+
         modelBuilder.Entity<Product>().HasData(
-            new Product { Id = 1, Name = "Keyboard Mechanical", Description = "Keyboard 75% hot-swap", Price = 350000m, Stock = 5, CategoryId = 3 },
-            new Product { Id = 2, Name = "Mouse Wireless", Description = "Mouse ergonomis 2.4GHz", Price = 150000m, Stock = 12, CategoryId = 3 },
-            new Product { Id = 3, Name = "Monitor 24 inch", Description = "Panel IPS 1080p 75Hz", Price = 1750000m, Stock = 3, CategoryId = 1 },
-            new Product { Id = 4, Name = "Buku Tulis A5", Description = "Isi 58 lembar", Price = 6500m, Stock = 100, CategoryId = 2 },
-            new Product { Id = 5, Name = "Pulpen Gel", Description = "Tinta hitam 0.5mm", Price = 4000m, Stock = 250, CategoryId = 2 });
+            new Product { Id = 1, Name = "Keyboard Mechanical", Description = "Keyboard 75% hot-swap", Price = 350000m, Stock = 5, CategoryId = 3, UpdatedAt = seedTime },
+            new Product { Id = 2, Name = "Mouse Wireless", Description = "Mouse ergonomis 2.4GHz", Price = 150000m, Stock = 12, CategoryId = 3, UpdatedAt = seedTime },
+            new Product { Id = 3, Name = "Monitor 24 inch", Description = "Panel IPS 1080p 75Hz", Price = 1750000m, Stock = 3, CategoryId = 1, UpdatedAt = seedTime },
+            new Product { Id = 4, Name = "Buku Tulis A5", Description = "Isi 58 lembar", Price = 6500m, Stock = 100, CategoryId = 2, UpdatedAt = seedTime },
+            new Product { Id = 5, Name = "Pulpen Gel", Description = "Tinta hitam 0.5mm", Price = 4000m, Stock = 250, CategoryId = 2, UpdatedAt = seedTime });
     }
 }

@@ -60,4 +60,6 @@ public record ProductDto(
     decimal Price,
     int Stock,
     int? CategoryId,
-    string? CategoryName);
+    string? CategoryName,
+    DateTime UpdatedAt,
+    string? UpdatedBy);

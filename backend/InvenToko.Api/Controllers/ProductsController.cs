@@ -21,13 +21,13 @@ public class ProductsController : ControllerBase
         _service = service;
     }
 
-    // GET semua produk, bisa difilter pakai ?categoryId=
+    // GET semua produk, bisa difilter pakai ?categoryId= dan dicari pakai ?search=
     [HttpGet]
     [AllowAnonymous]
     [ProducesResponseType(typeof(IEnumerable<ProductDto>), StatusCodes.Status200OK)]
-    public async Task<ActionResult<IEnumerable<ProductDto>>> GetAll([FromQuery] int? categoryId)
+    public async Task<ActionResult<IEnumerable<ProductDto>>> GetAll([FromQuery] int? categoryId, [FromQuery] string? search)
     {
-        return Ok(await _service.GetAllAsync(categoryId));
+        return Ok(await _service.GetAllAsync(categoryId, search));
     }
 
     // GET 1 produk

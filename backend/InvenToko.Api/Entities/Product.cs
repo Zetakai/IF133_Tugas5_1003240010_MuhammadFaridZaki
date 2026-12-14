@@ -19,4 +19,9 @@ public class Product
     public int? CategoryId { get; set; }
 
     public Category? Category { get; set; }
+
+    // kapan terakhir diubah dan oleh siapa (username), diisi otomatis sama service
+    public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+
+    public string? UpdatedBy { get; set; }
 }

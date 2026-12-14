@@ -48,7 +48,7 @@ public class CategoryService
 
         return category.Products
             .OrderBy(p => p.Id)
-            .Select(p => new ProductDto(p.Id, p.Name, p.Description, p.Price, p.Stock, category.Id, category.Name))
+            .Select(p => { p.Category = category; return p.ToDto(); })
             .ToList();
     }
 

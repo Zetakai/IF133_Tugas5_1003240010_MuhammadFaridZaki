@@ -4,21 +4,26 @@ using Microsoft.EntityFrameworkCore;
 
 namespace InvenToko.Api.Data;
 
-// bikin akun Admin pertama waktu aplikasi start
-// password admin diambil dari konfigurasi (user-secrets / env var), ga ditulis di kode
-public static class AdminSeeder
+// dijalanin sekali waktu aplikasi start:
+// 1. terapkan migration (kalau Database:MigrateOnStartup = true, default-nya cuma di Development)
+// 2. bikin akun Admin pertama dari konfigurasi (password-nya dari user-secrets / env var, ga ditulis di kode)
+public static class DbInitializer
 {
-    public static async Task SeedAsync(IServiceProvider services)
+    public static async Task InitializeAsync(IServiceProvider services)
     {
         using var scope = services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
         var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
-        var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("AdminSeeder");
+        var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("DbInitializer");
 
-        if ((await db.Database.GetPendingMigrationsAsync()).Any())
+        if (config.GetValue<bool>("Database:MigrateOnStartup"))
         {
-            logger.LogError("Masih ada migration yang belum diterapkan. Jalankan: dotnet ef database update --project InvenToko.Api");
+            await db.Database.MigrateAsync();
+        }
+        else if ((await db.Database.GetPendingMigrationsAsync()).Any())
+        {
+            logger.LogError("Masih ada migration yang belum diterapkan. Jalankan: dotnet ef database update --project backend/InvenToko.Api");
             return;
         }
 

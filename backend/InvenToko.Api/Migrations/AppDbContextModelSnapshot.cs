@@ -77,6 +77,13 @@ namespace InvenToko.Api.Migrations
                     b.Property<int>("Stock")
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasMaxLength(30)
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
@@ -91,7 +98,8 @@ namespace InvenToko.Api.Migrations
                             Description = "Keyboard 75% hot-swap",
                             Name = "Keyboard Mechanical",
                             Price = 350000m,
-                            Stock = 5
+                            Stock = 5,
+                            UpdatedAt = new DateTime(2026, 10, 26, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
@@ -100,7 +108,8 @@ namespace InvenToko.Api.Migrations
                             Description = "Mouse ergonomis 2.4GHz",
                             Name = "Mouse Wireless",
                             Price = 150000m,
-                            Stock = 12
+                            Stock = 12,
+                            UpdatedAt = new DateTime(2026, 10, 26, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
@@ -109,7 +118,8 @@ namespace InvenToko.Api.Migrations
                             Description = "Panel IPS 1080p 75Hz",
                             Name = "Monitor 24 inch",
                             Price = 1750000m,
-                            Stock = 3
+                            Stock = 3,
+                            UpdatedAt = new DateTime(2026, 10, 26, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
@@ -118,7 +128,8 @@ namespace InvenToko.Api.Migrations
                             Description = "Isi 58 lembar",
                             Name = "Buku Tulis A5",
                             Price = 6500m,
-                            Stock = 100
+                            Stock = 100,
+                            UpdatedAt = new DateTime(2026, 10, 26, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
@@ -127,7 +138,8 @@ namespace InvenToko.Api.Migrations
                             Description = "Tinta hitam 0.5mm",
                             Name = "Pulpen Gel",
                             Price = 4000m,
-                            Stock = 250
+                            Stock = 250,
+                            UpdatedAt = new DateTime(2026, 10, 26, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
