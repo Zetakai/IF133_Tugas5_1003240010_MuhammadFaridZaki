@@ -1,0 +1,56 @@
+<section class="auth-card card">
+  <h1>Daftar akun</h1>
+  <p class="muted">Akun baru otomatis mendapat role <strong>User</strong>: boleh menambah dan mengubah produk, tapi tidak boleh menghapus.</p>
+
+  @if (error(); as message) {
+    <p class="alert alert-error" role="alert">{{ message }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label class="field">
+      <span>Username</span>
+      <input formControlName="username" autocomplete="username" />
+      @let u = form.controls.username;
+      @if (u.touched && u.hasError('required')) {
+        <small class="field-error">Username wajib diisi.</small>
+      } @else if (u.touched && (u.hasError('minlength') || u.hasError('maxlength'))) {
+        <small class="field-error">Username harus 3-30 karakter.</small>
+      } @else if (u.touched && u.hasError('pattern')) {
+        <small class="field-error">Username hanya boleh huruf, angka, dan underscore.</small>
+      }
+      @for (msg of serverErrors()['username'] ?? []; track msg) {
+        <small class="field-error">{{ msg }}</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Password</span>
+      <input type="password" formControlName="password" autocomplete="new-password" />
+      @let p = form.controls.password;
+      @if (p.touched && p.hasError('required')) {
+        <small class="field-error">Password wajib diisi.</small>
+      } @else if (p.touched && (p.hasError('minlength') || p.hasError('maxlength'))) {
+        <small class="field-error">Password harus 8-64 karakter.</small>
+      } @else if (p.touched && p.hasError('pattern')) {
+        <small class="field-error">Password harus ada huruf dan angka.</small>
+      }
+      @for (msg of serverErrors()['password'] ?? []; track msg) {
+        <small class="field-error">{{ msg }}</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Ulangi password</span>
+      <input type="password" formControlName="confirm" autocomplete="new-password" />
+      @if (form.controls.confirm.touched && form.hasError('mismatch')) {
+        <small class="field-error">Password tidak sama.</small>
+      }
+    </label>
+
+    <button type="submit" class="btn btn-primary btn-block" [disabled]="loading()">
+      {{ loading() ? 'Memproses...' : 'Daftar' }}
+    </button>
+  </form>
+
+  <p class="muted small">Sudah punya akun? <a routerLink="/login">Masuk</a></p>
+</section>

@@ -1,0 +1,122 @@
+<div class="page-head">
+  <div>
+    <h1>Produk</h1>
+    <p class="muted">Data diambil langsung dari <code>GET /api/products</code>.</p>
+  </div>
+  @if (auth.isLoggedIn()) {
+    <a class="btn btn-primary" routerLink="/produk/baru">+ Tambah produk</a>
+  }
+</div>
+
+<section class="stats" aria-label="Ringkasan">
+  <div class="stat">
+    <span class="stat-label">Jumlah produk</span>
+    <strong class="stat-value">{{ summary().count }}</strong>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Total stok</span>
+    <strong class="stat-value">{{ summary().totalStock }}</strong>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Nilai stok</span>
+    <strong class="stat-value">{{ summary().stockValue | rupiah }}</strong>
+  </div>
+  <div class="stat" [class.stat-warn]="summary().lowStock > 0">
+    <span class="stat-label">Stok menipis (&lt; {{ lowStock }})</span>
+    <strong class="stat-value">{{ summary().lowStock }}</strong>
+  </div>
+</section>
+
+<div class="toolbar">
+  <input class="search" type="search" placeholder="Cari nama produk..." [formControl]="search" aria-label="Cari produk" />
+  <select [formControl]="categoryId" aria-label="Filter kategori">
+    <option [ngValue]="null">Semua kategori</option>
+    @for (c of categories(); track c.id) {
+      <option [ngValue]="c.id">{{ c.name }}</option>
+    }
+  </select>
+  @if (search.value || categoryId.value) {
+    <button type="button" class="btn btn-ghost" (click)="resetFilter()">Reset</button>
+  }
+</div>
+
+@if (error(); as message) {
+  <div class="alert alert-error" role="alert">
+    {{ message }}
+    <button type="button" class="btn btn-ghost" (click)="load()">Coba lagi</button>
+  </div>
+} @else if (loading() && products().length === 0) {
+  <p class="muted">Memuat data...</p>
+} @else if (products().length === 0) {
+  <div class="empty card">
+    <p>Tidak ada produk yang cocok.</p>
+  </div>
+} @else {
+  <div class="card table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Produk</th>
+          <th>Kategori</th>
+          <th class="num">Harga</th>
+          <th class="num">Stok</th>
+          <th>Terakhir diubah</th>
+          @if (auth.isLoggedIn()) {
+            <th class="actions-col"><span class="sr-only">Aksi</span></th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of products(); track p.id) {
+          <tr>
+            <td>
+              <div class="cell-title">{{ p.name }}</div>
+              @if (p.description) {
+                <div class="cell-sub">{{ p.description }}</div>
+              }
+            </td>
+            <td>
+              @if (p.categoryName) {
+                {{ p.categoryName }}
+              } @else {
+                <span class="muted">Tanpa kategori</span>
+              }
+            </td>
+            <td class="num">{{ p.price | rupiah }}</td>
+            <td class="num">
+              <span class="stock" [class.stock-low]="p.stock < lowStock">{{ p.stock }}</span>
+            </td>
+            <td class="cell-sub">
+              {{ p.updatedAt | tanggal }}
+              @if (p.updatedBy) {
+                <br />oleh {{ p.updatedBy }}
+              }
+            </td>
+            @if (auth.isLoggedIn()) {
+              <td class="actions">
+                @if (confirmId() === p.id) {
+                  <span class="confirm">
+                    Hapus?
+                    <button type="button" class="btn btn-danger btn-sm" [disabled]="deletingId() === p.id" (click)="remove(p)">Ya, hapus</button>
+                    <button type="button" class="btn btn-ghost btn-sm" (click)="confirmId.set(null)">Batal</button>
+                  </span>
+                } @else {
+                  <a class="btn btn-ghost btn-sm" [routerLink]="['/produk', p.id, 'ubah']">Ubah</a>
+                  @if (auth.isAdmin()) {
+                    <button type="button" class="btn btn-ghost btn-sm text-danger" (click)="confirmId.set(p.id)">Hapus</button>
+                  }
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
+
+@if (!auth.isLoggedIn()) {
+  <p class="muted small">Kamu melihat data sebagai tamu. <a routerLink="/login">Masuk</a> untuk menambah atau mengubah produk.</p>
+} @else if (!auth.isAdmin()) {
+  <p class="muted small">Role User bisa menambah dan mengubah produk. Menghapus produk hanya untuk Admin.</p>
+}

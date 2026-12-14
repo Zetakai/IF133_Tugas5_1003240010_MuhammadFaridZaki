@@ -1,0 +1,43 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" routerLink="/produk">
+      <span class="brand-mark" aria-hidden="true">IT</span>
+      <span>InvenToko</span>
+    </a>
+
+    <nav class="nav" aria-label="Menu utama">
+      <a routerLink="/produk" routerLinkActive="active">Produk</a>
+      <a routerLink="/kategori" routerLinkActive="active">Kategori</a>
+      @if (auth.isAdmin()) {
+        <a routerLink="/pengguna" routerLinkActive="active">Pengguna</a>
+      }
+    </nav>
+
+    <div class="session">
+      @if (auth.user(); as user) {
+        <span class="who">
+          {{ user.username }}
+          <span class="badge" [class.badge-admin]="user.role === 'Admin'">{{ user.role }}</span>
+        </span>
+        <button type="button" class="btn btn-ghost" (click)="logout()">Keluar</button>
+      } @else {
+        <a class="btn btn-primary" routerLink="/login">Masuk</a>
+      }
+    </div>
+  </div>
+</header>
+
+@if (notice.current(); as n) {
+  <div class="notice" [class]="'notice notice-' + n.kind" role="status">
+    <span>{{ n.text }}</span>
+    <button type="button" class="notice-close" aria-label="Tutup pesan" (click)="notice.close()">×</button>
+  </div>
+}
+
+<main class="page">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  IF133 Pemrograman .NET · Tugas 5 · API: <code>{{ apiUrl }}</code>
+</footer>

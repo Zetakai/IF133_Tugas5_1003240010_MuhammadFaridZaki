@@ -1,0 +1,35 @@
+<div class="page-head">
+  <div>
+    <h1>Pengguna</h1>
+    <p class="muted">Khusus Admin. Password tidak pernah dikirim oleh API, yang tersimpan di database hanya hash-nya.</p>
+  </div>
+</div>
+
+@if (error(); as message) {
+  <p class="alert alert-error" role="alert">{{ message }}</p>
+} @else if (loading()) {
+  <p class="muted">Memuat data...</p>
+} @else {
+  <div class="card table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="num">Id</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Terdaftar</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (u of users(); track u.id) {
+          <tr>
+            <td class="num">{{ u.id }}</td>
+            <td class="cell-title">{{ u.username }}</td>
+            <td><span class="badge" [class.badge-admin]="u.role === 'Admin'">{{ u.role }}</span></td>
+            <td class="cell-sub">{{ u.createdAt | tanggal }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

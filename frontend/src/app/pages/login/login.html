@@ -1,0 +1,35 @@
+<section class="auth-card card">
+  <h1>Masuk</h1>
+  <p class="muted">Login untuk menambah, mengubah, atau menghapus data inventaris.</p>
+
+  @if (registered()) {
+    <p class="alert alert-success">Akun berhasil dibuat. Silakan login.</p>
+  }
+  @if (error(); as message) {
+    <p class="alert alert-error" role="alert">{{ message }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label class="field">
+      <span>Username</span>
+      <input formControlName="username" autocomplete="username" />
+      @if (form.controls.username.touched && form.controls.username.invalid) {
+        <small class="field-error">Username wajib diisi.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Password</span>
+      <input type="password" formControlName="password" autocomplete="current-password" />
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small class="field-error">Password wajib diisi.</small>
+      }
+    </label>
+
+    <button type="submit" class="btn btn-primary btn-block" [disabled]="loading()">
+      {{ loading() ? 'Memproses...' : 'Masuk' }}
+    </button>
+  </form>
+
+  <p class="muted small">Belum punya akun? <a routerLink="/daftar">Daftar di sini</a></p>
+</section>

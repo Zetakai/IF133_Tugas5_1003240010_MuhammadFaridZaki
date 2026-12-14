@@ -1,0 +1,75 @@
+<div class="page-head">
+  <div>
+    <a class="back" routerLink="/produk">&larr; Kembali ke daftar</a>
+    <h1>{{ isEdit ? 'Ubah produk' : 'Tambah produk' }}</h1>
+  </div>
+</div>
+
+@if (notFound()) {
+  <div class="card empty">
+    <p>Produk dengan id {{ id() }} tidak ditemukan (404). Mungkin sudah dihapus.</p>
+    <a class="btn btn-ghost" routerLink="/produk">Kembali ke daftar</a>
+  </div>
+} @else if (loading()) {
+  <p class="muted">Memuat data produk...</p>
+} @else {
+  <form class="card form-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (error(); as message) {
+      <p class="alert alert-error" role="alert">{{ message }}</p>
+    }
+
+    <label class="field">
+      <span>Nama produk</span>
+      <input formControlName="name" placeholder="contoh: Flashdisk 64GB" />
+      @if (fieldError('name'); as msg) {
+        <small class="field-error">{{ msg }}</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Deskripsi <em class="muted">(opsional)</em></span>
+      <textarea formControlName="description" rows="2"></textarea>
+      @if (fieldError('description'); as msg) {
+        <small class="field-error">{{ msg }}</small>
+      }
+    </label>
+
+    <div class="grid-2">
+      <label class="field">
+        <span>Harga (Rp)</span>
+        <input type="number" formControlName="price" min="0" step="500" />
+        @if (fieldError('price'); as msg) {
+          <small class="field-error">{{ msg }}</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Stok</span>
+        <input type="number" formControlName="stock" min="0" step="1" />
+        @if (fieldError('stock'); as msg) {
+          <small class="field-error">{{ msg }}</small>
+        }
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Kategori</span>
+      <select formControlName="categoryId">
+        <option [ngValue]="null">Tanpa kategori</option>
+        @for (c of categories(); track c.id) {
+          <option [ngValue]="c.id">{{ c.name }}</option>
+        }
+      </select>
+      @if (fieldError('categoryId'); as msg) {
+        <small class="field-error">{{ msg }}</small>
+      }
+    </label>
+
+    <div class="form-actions">
+      <a class="btn btn-ghost" routerLink="/produk">Batal</a>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Menyimpan...' : isEdit ? 'Simpan perubahan' : 'Tambah produk' }}
+      </button>
+    </div>
+  </form>
+}

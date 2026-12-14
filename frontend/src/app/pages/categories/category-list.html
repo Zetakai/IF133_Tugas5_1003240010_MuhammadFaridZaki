@@ -1,0 +1,75 @@
+<div class="page-head">
+  <div>
+    <h1>Kategori</h1>
+    <p class="muted">Satu kategori bisa punya banyak produk. Kalau kategori dihapus, produknya tetap ada tapi jadi tanpa kategori.</p>
+  </div>
+</div>
+
+@if (auth.isLoggedIn()) {
+  <form class="card inline-form" (ngSubmit)="add()" novalidate>
+    <label class="field grow">
+      <span>Kategori baru</span>
+      <input [formControl]="newName" placeholder="contoh: Perlengkapan Kantor" />
+      @if (addError(); as msg) {
+        <small class="field-error">{{ msg }}</small>
+      }
+    </label>
+    <button type="submit" class="btn btn-primary">Tambah</button>
+  </form>
+}
+
+@if (error(); as message) {
+  <p class="alert alert-error" role="alert">{{ message }}</p>
+} @else if (loading()) {
+  <p class="muted">Memuat data...</p>
+} @else {
+  <div class="card table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th class="num">Jumlah produk</th>
+          @if (auth.isLoggedIn()) {
+            <th class="actions-col"><span class="sr-only">Aksi</span></th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of categories(); track c.id) {
+          <tr>
+            <td>
+              @if (editingId() === c.id) {
+                <input class="inline-input" [formControl]="editName" aria-label="Nama kategori" (keydown.enter)="saveEdit(c)" />
+                @if (editError(); as msg) {
+                  <small class="field-error">{{ msg }}</small>
+                }
+              } @else {
+                <span class="cell-title">{{ c.name }}</span>
+              }
+            </td>
+            <td class="num">{{ c.productCount }}</td>
+            @if (auth.isLoggedIn()) {
+              <td class="actions">
+                @if (editingId() === c.id) {
+                  <button type="button" class="btn btn-primary btn-sm" (click)="saveEdit(c)">Simpan</button>
+                  <button type="button" class="btn btn-ghost btn-sm" (click)="editingId.set(null)">Batal</button>
+                } @else if (confirmId() === c.id) {
+                  <span class="confirm">
+                    Hapus?
+                    <button type="button" class="btn btn-danger btn-sm" (click)="remove(c)">Ya, hapus</button>
+                    <button type="button" class="btn btn-ghost btn-sm" (click)="confirmId.set(null)">Batal</button>
+                  </span>
+                } @else {
+                  <button type="button" class="btn btn-ghost btn-sm" (click)="startEdit(c)">Ubah</button>
+                  @if (auth.isAdmin()) {
+                    <button type="button" class="btn btn-ghost btn-sm text-danger" (click)="confirmId.set(c.id)">Hapus</button>
+                  }
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
