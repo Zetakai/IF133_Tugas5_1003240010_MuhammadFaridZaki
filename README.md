@@ -13,6 +13,7 @@ Tugas 5 IF133 Pemrograman .NET, presentasi milestone integrasi full-stack.
 
 Slide presentasi: [`docs/presentasi/InvenToko_Tugas5_Presentasi.pptx`](docs/presentasi/InvenToko_Tugas5_Presentasi.pptx)
 (versi PDF: [`InvenToko_Tugas5_Presentasi.pdf`](docs/presentasi/InvenToko_Tugas5_Presentasi.pdf)).
+Video demo (cadangan jika live demo terganggu): [`docs/presentasi/Demo-InvenToko.mp4`](docs/presentasi/Demo-InvenToko.mp4).
 
 ## Project overview
 
@@ -118,7 +119,7 @@ IF133_Tugas5_1003240010_MuhammadFaridZaki/
 │   ├── testing.md
 │   ├── screenshots/              # screenshot aplikasi dan output terminal
 │   ├── evidence/                 # output asli build, test, log server, log network
-│   └── presentasi/               # slide PPTX + PDF
+│   └── presentasi/               # slide PPTX + PDF, video demo
 └── .github/workflows/ci.yml      # build + semua test di GitHub Actions
 ```
 
